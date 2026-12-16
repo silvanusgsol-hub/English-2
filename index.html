@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Articulate – English Articulation Trainer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6d4aff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Articulate">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--ink:#1f1b3a;--mute:#6c6a8a;--line:#e6e1fb;--acc:#6d4aff;--acc2:#efe9ff;--g1:#6d4aff;--ok:#12915a;--okbg:#d9f7e8;--warn:#b86e00;--warnbg:#ffecc2;--bad:#d6336c;--badbg:#ffe0eb;--rec:#ff4d6d;--l1:#14b87a;--l2:#f59e0b;--l3:#ec4899;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120f26;--card:#1d1a3a;--ink:#f0ecff;--mute:#a9a4cf;--line:#322d5c;--acc:#9b87ff;--acc2:#2a2552;--g1:#a592ff;--ok:#4be0a0;--okbg:#12362a;--warn:#ffc857;--warnbg:#3d2f0f;--bad:#ff7aa8;--badbg:#3d1426;--rec:#ff6b87}}
+:root[data-theme="dark"]{--bg:#120f26;--card:#1d1a3a;--ink:#f0ecff;--mute:#a9a4cf;--line:#322d5c;--acc:#9b87ff;--acc2:#2a2552;--g1:#a592ff;--ok:#4be0a0;--okbg:#12362a;--warn:#ffc857;--warnbg:#3d2f0f;--bad:#ff7aa8;--badbg:#3d1426;--rec:#ff6b87}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 0 0,rgba(162,60,240,.18),transparent 45%),radial-gradient(circle at 100% 20%,rgba(255,95,162,.16),transparent 40%),var(--bg);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.hero{background:linear-gradient(135deg,#5b3df5,#a23cf0 55%,#ff5fa2);color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 14px 30px -14px rgba(109,74,255,.7);margin-bottom:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.logo{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:28px;flex:none}
+.ht{flex:1;min-width:160px}
+h1{font:800 28px/1.1 Georgia,"Times New Roman",serif;margin:0}
+.sub{margin:4px 0 0;font-size:14px;opacity:.92}
+.acc{font-size:14px;z-index:1}
+select{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 8px;font:inherit;font-size:14px}
+select option{color:#1f1b3a}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 4px 10px -8px rgba(60,40,160,.5)}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),#c13cff);border-color:transparent;color:#fff}
+.lv .tab[data-l="1"]{border-color:var(--l1)}.lv .tab[data-l="2"]{border-color:var(--l2)}.lv .tab[data-l="3"]{border-color:var(--l3)}
+.lv .tab[data-l="1"][aria-pressed="true"]{background:var(--l1)}.lv .tab[data-l="2"][aria-pressed="true"]{background:var(--l2)}.lv .tab[data-l="3"][aria-pressed="true"]{background:var(--l3)}
+.lv .tab[aria-pressed="true"]{color:#fff;border-color:transparent}
+.lv .tab[data-l="0"]{border-color:var(--acc)}
+#lvnote{margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 12px 28px -18px rgba(60,40,160,.45)}
+.main{position:relative;overflow:hidden}
+.main::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#5b3df5,#ff5fa2,#ffb703)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;gap:8px;flex-wrap:wrap;margin-top:4px}
+.focus{background:linear-gradient(135deg,#ffb703,#ff8a3d);color:#3b2300;border-radius:999px;padding:2px 10px;font-weight:700}
+.target{font:700 26px/1.35 Georgia,serif;margin:14px 0 6px;background:linear-gradient(90deg,var(--g1),#d63cc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px;background:var(--acc2);border-radius:12px;padding:8px 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+button.btn:hover{border-color:var(--acc);background:var(--acc2)}
+button.btn:disabled{opacity:.5;cursor:default}
+.rec,.rec:hover{background:linear-gradient(135deg,#ff4d6d,#ff8a3d);border:none;color:#fff;font-weight:700;display:flex;gap:8px;align-items:center;padding:12px 24px;box-shadow:0 10px 20px -10px #ff4d6d}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff}
+.live{animation:ring 1.2s infinite}.live .dot{animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}100%{box-shadow:0 0 0 16px rgba(255,77,109,0)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.timer{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b87a,#f59e0b,#ff4d6d);transition:width .08s}
+.heard{margin-top:12px;font-size:14px;color:var(--mute);min-height:20px;font-style:italic}
+audio{width:100%;margin-top:12px}
+#result:not(.hidden){animation:pop .35s}
+.score{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.ring{--p:0;--c:var(--acc);width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 24px Georgia,serif;flex:none;position:relative;isolation:isolate;color:var(--c);background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card);z-index:-1}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.stats b{color:var(--ink);display:block;font-size:17px}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.w{padding:4px 11px;border-radius:999px;font-size:17px;font-weight:600}
+.w.m{background:var(--okbg);color:var(--ok)}
+.w.c{background:var(--warnbg);color:var(--warn)}
+.w.x{background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.legend{font-size:12px;color:var(--mute)}
+.tips{list-style:none;margin:8px 0 0;padding:0}
+.tips li{background:var(--acc2);border-radius:14px;padding:10px 12px;margin:8px 0;border-left:4px solid var(--g1)}
+h3{margin:16px 0 4px;font-size:16px}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:10px}
+#next{background:linear-gradient(135deg,var(--g1),#c13cff);border:none;color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.hidden{display:none}
+.streak{background:rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;z-index:1}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <header class="hero"><div class="logo">🎙️</div><div class="ht"><h1>Articulate</h1><p class="sub">Speak clearly. Practise daily. Feel the difference.</p></div>
+    <div class="streak" id="streak"></div>
+    <label class="acc">🌍 <select id="lang"><option value="en-US">American</option><option value="en-GB">British</option><option value="en-IN">Indian</option><option value="en-AU">Australian</option></select></label>
+  </header>
+
+  <div class="tabs lv" id="levels"></div>
+  <p class="note" id="lvnote"></p>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card main">
+    <div class="meta"><span id="count"></span><span>Focus: <span class="focus" id="focus"></span></span></div>
+    <div class="target" id="target"></div>
+    <p class="hint" id="hint"></p>
+    <div class="row">
+      <button class="btn" id="listen">🔊 Listen</button>
+      <button class="btn" id="slow">🐢 Slow</button>
+      <button class="btn rec" id="rec"><span class="dot"></span><span id="reclabel">Record</span></button>
+      <span class="timer" id="timer"></span>
+    </div>
+    <div class="bar"><i id="level"></i></div>
+    <div class="heard" id="heard"></div>
+    <audio id="player" controls class="hidden"></audio>
+    <p class="note" id="support"></p>
+  </div>
+
+  <div class="card hidden" id="result">
+    <div class="score">
+      <div class="ring" id="ring"></div>
+      <div>
+        <div style="font-weight:700;font-size:18px" id="verdict"></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+    <div class="legend">Green: clear · Amber: close but unclear · Red: missed</div>
+    <div class="words" id="words"></div>
+    <div id="extra"></div>
+    <h3>Coaching tips</h3>
+    <ul class="tips" id="tips"></ul>
+    <div class="self hidden" id="self">
+      <span class="note" style="width:100%">Speech recognition isn’t available here, so rate yourself after listening back:</span>
+      <button class="btn" data-s="90">Nailed it</button><button class="btn" data-s="65">Almost</button><button class="btn" data-s="35">Needs work</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="btn" id="prev">← Previous</button>
+    <span class="note" id="prog" style="align-self:center"></span>
+    <button class="btn" id="next">Next →</button>
+  </div>
+</div>
+
+<script>
+/* Native shim: exposes Capacitor's speech-recognition plugin through the Web Speech API shape the app uses */
+(function(){var C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.SpeechRecognition;
+if(!P||window.SpeechRecognition||window.webkitSpeechRecognition)return;
+function mk(t,f){var a=[{transcript:t}];a.isFinal=f;return a}
+function R(){this.lang="en-US";this.onresult=this.onerror=this.onend=null;this._t="";this._on=false}
+R.prototype.start=function(){var s=this;s._t="";s._on=true;
+P.requestPermissions().then(function(){return P.addListener("partialResults",function(d){s._t=(d.matches||[])[0]||"";s.onresult&&s.onresult({resultIndex:0,results:[mk(s._t,false)]})})})
+.then(function(h){s._h=h;return P.start({language:s.lang,partialResults:true,popup:false,maxResults:1})})
+.catch(function(){s._on=false;s.onerror&&s.onerror({error:"not-allowed"})})};
+R.prototype.stop=function(){var s=this;if(!s._on)return;s._on=false;try{P.stop()}catch(e){}
+try{s._h&&s._h.remove()}catch(e){}
+if(s._t&&s.onresult)s.onresult({resultIndex:0,results:[mk(s._t,true)]});s.onend&&s.onend()};
+window.SpeechRecognition=R})();
+</script>
+<script>
+var DRILLS=[
+["Tongue twisters","She sells seashells by the seashore.","s / sh","Keep the hiss of “s” sharp and the “sh” rounded. Start slowly."],
+["Tongue twisters","Red lorry, yellow lorry, red lorry, yellow lorry.","r / l","Curl the tongue back for “r”; touch the ridge behind your teeth for “l”."],
+["Tongue twisters","How much wood would a woodchuck chuck if a woodchuck could chuck wood?","w / ch","Round your lips for “w”, then release crisply for “ch”."],
+["Tongue twisters","Peter Piper picked a peck of pickled peppers.","p","Feel a small puff of air on each “p”. Hold your hand in front of your mouth."],
+["Tongue twisters","Unique New York, you know you need unique New York.","n / y","Keep vowels clean and don’t swallow the “y” glide."],
+["Minimal pairs","Ship, sheep, chip, cheap, sit, seat.","short / long i","Make “ship” short and relaxed, “sheep” long with spread lips."],
+["Minimal pairs","Very well, berry vest, west vine, wine.","v / w","Top teeth on lower lip for “v”. Lips only for “w”."],
+["Minimal pairs","Think, sink, thank, sank, three, free.","th","Place the tongue tip lightly between your teeth and blow air softly."],
+["Minimal pairs","Light, right, long, wrong, lock, rock.","l / r","Tongue tip up for “l”. Tongue pulled back and not touching for “r”."],
+["Sentences","The weather is rather thin this Thursday.","th","Voice the “th” in weather and rather, and keep it voiceless in thin and Thursday."],
+["Sentences","I would like a glass of water, please.","w / gl","Keep the endings of each word audible, especially the “s” in glass."],
+["Sentences","Clearly, she asked for the walked and talked about schedules.","-ed / sch","Say “walked” as one syllable ending in a “t” sound."],
+["Sentences","Articulation takes practice, patience and plenty of repetition.","p / t","Stress the first syllable of PRActice and keep consonants crisp."],
+["Sentences","Could you repeat the last three words more slowly?","l / th / r","Slow down on clusters such as “last three”. Don’t drop the “t” in last."],
+["Business","Our quarterly results exceeded expectations across all regions.","q / ks / gn","Say “kwor-ter-ly” and finish “exceeded” with a clean “d”."],
+["Business","Please schedule a meeting to review the strategic priorities.","sch / str","Say “sked-yool” or “shed-yool”. Pronounce all three sounds in “str”."]
+];
+var TIPS=[
+[/th/,"“th”: put your tongue tip lightly between your teeth and let air flow. Don’t turn it into “t”, “d” or “s”."],
+[/sh|ch/,"“sh” and “ch”: “sh” is a continuous hush, while “ch” starts with a tiny stop. Round your lips slightly."],
+[/^r|[^a-z]r|rr/,"“r”: pull the tongue back without touching the roof of the mouth, and keep the lips slightly rounded."],
+[/l/,"“l”: touch the ridge behind your top teeth with the tongue tip and let the sound flow around the sides."],
+[/^v|v/,"“v”: bite the lower lip gently with your top teeth and add voice. It differs from “w”, which uses rounded lips."],
+[/ed$/,"Past-tense “-ed”: usually only a “t” or “d” sound (walked = walkt). Don’t add a syllable unless the verb ends in t or d."],
+[/[^aeiou]{3}/,"Consonant clusters: slow down and say each sound in turn, then build speed."],
+[/(st|ts|ks|ps)$/,"Word endings: finish the last consonant. Final “s”, “t” and “d” carry meaning in English."]
+];
+var LV=[2,2,3,1,3,1,2,1,2,2,1,3,2,2,3,2];
+DRILLS.forEach(function(d,i){d[4]=LV[i]});
+DRILLS.push(
+["Tongue twisters","Betty bought a bit of better butter.","b / t","Keep the “b” soft and the “t” crisp. Don’t let them blur.",1],
+["Minimal pairs","Bat, bet, bit, bot, but.","short vowels","Change only your jaw and tongue position. Keep the consonants the same.",1],
+["Sentences","Please open the window.","pl / w","Say the “pl” blend smoothly and round your lips for “w”.",1],
+["Sentences","I eat rice for lunch every day.","clear vowels","Give “eat” a long vowel and “rice” a clean ending “s”.",1],
+["Business","Good morning, how can I help you?","h / g","Breathe out softly on “h”. Say “morning” with a clear “ng”.",1],
+["Business","Let me summarise the key points before we continue.","m / k / p","Stress SUM-a-rise and finish “points” with “ts”.",2],
+["Tongue twisters","The sixth sick sheikh’s sixth sheep’s sick.","s / sh / th","Go slowly. Separate “sixth” into “siks” + “th”.",3],
+["Tongue twisters","Irish wristwatch, Swiss wristwatch.","r / w / ch","Keep “r” and “w” distinct, and release “ch” crisply.",3],
+["Minimal pairs","Sixth, sixths, twelfth, twelfths, strengths, lengths.","th clusters","Aim for each final consonant, one at a time, then speed up.",3],
+["Sentences","The thoroughly thoughtful thinker analysed the thirteenth theory.","th / r","Alternate voiced and voiceless “th” without turning them into “t” or “s”.",3],
+["Business","Please anticipate the implications of the revised regulatory framework.","multi-syllable","Stress anTICipate, impliCAtions and REGulatory. Don’t drop syllables.",3]
+);
+var LN=["All levels","Beginner","Intermediate","Advanced"],
+LD=["","Short, common sounds. Forgiving scoring.","Contrasts and clusters. Balanced scoring.","Dense, fast phrases. Strict scoring."],
+PASS=[0,70,80,90],CW=[0,.75,.5,.25];
+var cat="All",idx=0,lvl=1,list=[],best={};
+function pick(){list=DRILLS.filter(function(d){return (cat==="All"||d[0]===cat)&&(!lvl||d[4]===lvl)})}
+pick();
+function renderLevels(){var L=$("levels");L.innerHTML="";
+[0,1,2,3].forEach(function(v){var all=DRILLS.filter(function(d){return !v||d[4]===v}),ok=all.filter(function(d){return best[d[1]]>=PASS[d[4]]}).length,b=document.createElement("button");
+b.className="tab";b.setAttribute("aria-pressed",v===lvl);b.dataset.l=v;b.textContent=LN[v]+" "+ok+"/"+all.length;b.onclick=function(){lvl=v;pick();idx=0;show()};L.appendChild(b)});
+var mine=DRILLS.filter(function(d){return d[4]===lvl}),done=mine.filter(function(d){return best[d[1]]>=PASS[d[4]]}).length;
+$("lvnote").textContent=!lvl?"Showing every drill. Each drill uses its own level’s pass mark.":(done===mine.length&&lvl<3?"Level cleared! Move on to "+LN[lvl+1]+".":done===mine.length?"Advanced cleared. Excellent work!":LD[lvl]+" Score "+PASS[lvl]+"%+ to clear a drill.")}
+try{best=JSON.parse(localStorage.getItem("artic_best")||"{}")}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recording=false,mediaRec=null,chunks=[],stream=null,recog=null,transcript="",t0=0,tick=null,audioCtx=null,raf=null;
+
+function cats(){var c=["All"];DRILLS.forEach(function(d){if(c.indexOf(d[0])<0)c.push(d[0])});return c}
+function renderTabs(){var t=$("tabs");t.innerHTML="";cats().forEach(function(c){var b=document.createElement("button");b.className="tab";b.textContent=({"Tongue twisters":"👅","Minimal pairs":"🔤","Sentences":"💬","Business":"💼"}[c]||"✨")+" "+c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;pick();idx=0;renderTabs();show()};t.appendChild(b)})}
+function show(){var d=list[idx];$("count").textContent=d[0]+" · "+LN[d[4]];$("focus").textContent=d[2];$("target").textContent=d[1];$("hint").textContent="Tip: "+d[3];
+$("prog").textContent=(idx+1)+" / "+list.length+(best[d[1]]!=null?" · best "+best[d[1]]+"%":"");
+$("result").classList.add("hidden");$("player").classList.add("hidden");$("heard").textContent="";$("timer").textContent="";renderLevels()}
+function say(rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(list[idx][1]);u.lang=$("lang").value;u.rate=rate;speechSynthesis.speak(u)}
+$("listen").onclick=function(){say(.95)};$("slow").onclick=function(){say(.6)};
+$("prev").onclick=function(){idx=(idx-1+list.length)%list.length;show()};
+$("next").onclick=function(){idx=(idx+1)%list.length;show()};
+$("support").textContent=SR?"":"This browser has no speech recognition. You can still record, play back and self-rate. For automatic feedback use Chrome or Edge.";
+
+function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean)}
+function ed(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=0;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function align(T,H){var n=T.length,m=H.length,D=[],i,j;
+for(i=0;i<=n;i++){D[i]=[];for(j=0;j<=m;j++)D[i][j]=i===0?j:j===0?i:0}
+function cost(a,b){if(a===b)return 0;return ed(a,b)<=Math.max(1,Math.floor(a.length/3))?.5:1.4}
+for(i=1;i<=n;i++)for(j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+cost(T[i-1],H[j-1]));
+var out=[],extra=[];i=n;j=m;
+while(i>0||j>0){
+if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+cost(T[i-1],H[j-1])){var c=cost(T[i-1],H[j-1]);out.unshift({w:T[i-1],s:c===0?"m":c<1?"c":"x",h:H[j-1]});i--;j--}
+else if(i>0&&D[i][j]===D[i-1][j]+1){out.unshift({w:T[i-1],s:"x"});i--}
+else{extra.unshift(H[j-1]);j--}}
+return{out:out,extra:extra}}
+
+function tipsFor(res,drill){var miss=res.out.filter(function(o){return o.s!=="m"}),t=[],seen={};
+miss.forEach(function(o){TIPS.forEach(function(p,k){if(!seen[k]&&p[0].test(o.w)){seen[k]=1;t.push("<b>“"+o.w+"”</b> – "+p[1])}})});
+if(!miss.length)t.push("Great clarity! Now try it faster, then with more expression, while keeping every consonant crisp.");
+else{t.push("Record again at about 70% of your normal speed, exaggerating each sound slightly.");if(res.extra.length)t.push("You added extra words ("+res.extra.slice(0,4).join(", ")+"). Say the line steadily as written.")}
+return t.slice(0,5)}
+
+function finish(blobUrl,dur){
+var d=list[idx],T=norm(d[1]);$("result").classList.remove("hidden");
+$("player").src=blobUrl;$("player").classList.remove("hidden");
+if(!SR||!transcript.trim()){
+$("ring").textContent="–";$("ring").style.background="var(--acc2)";$("verdict").textContent=SR?"I couldn’t hear any words":"Recording saved";
+$("stats").innerHTML="<span><b>"+dur.toFixed(1)+"s</b>length</span>";$("words").innerHTML="";$("extra").innerHTML="";
+$("tips").innerHTML=(SR?"<li>No speech was detected. Check the microphone, speak a little louder and try again.</li>":"")+"<li>Listen to the model, then compare it with your playback. Focus on <b>"+d[2]+"</b>.</li><li>"+d[3]+"</li>";
+$("self").classList.toggle("hidden",!!SR&&false);if(SR)$("self").classList.add("hidden");else $("self").classList.remove("hidden");
+return}
+$("self").classList.add("hidden");
+var H=norm(transcript),res=align(T,H),good=0;
+res.out.forEach(function(o){good+=o.s==="m"?1:o.s==="c"?CW[d[4]]:0});
+var sc=Math.max(0,Math.round(100*(good-0.3*res.extra.length)/T.length));if(sc>100)sc=100;
+var wpm=Math.round(H.length/(dur/60)),col=sc>=85?"ok":sc>=60?"warn":"bad";
+$("ring").textContent=sc+"%";$("ring").style.background="";$("ring").style.color="";$("ring").style.setProperty("--p",sc);$("ring").style.setProperty("--c","var(--"+col+")");
+var P=PASS[d[4]];if(sc>=P)celebrate();$("verdict").textContent=(sc>=P?"🎉 Passed · ":"Pass mark "+P+"% · ")+(sc>=90?"Excellent!":sc>=75?"Good":sc>=55?"Getting clearer":"Keep practising");
+var pace=wpm>190?"fast":wpm<90?"slow":"good";
+$("stats").innerHTML="<span><b>"+dur.toFixed(1)+"s</b>length</span><span><b>"+wpm+"</b>words/min ("+pace+")</span><span><b>"+res.out.filter(function(o){return o.s==="m"}).length+"/"+T.length+"</b>words clear</span>";
+$("words").innerHTML=res.out.map(function(o){return'<span class="w '+o.s+'" title="'+(o.h?"heard: "+o.h:o.s==="x"?"not heard":"")+'">'+o.w+"</span>"}).join("");
+$("extra").innerHTML='<div class="note">I heard: “'+transcript.trim().replace(/</g,"&lt;")+"”</div>";
+var tp=tipsFor(res,d);if(pace==="fast")tp.push("You’re speaking quickly. Slow down to around 120–160 words per minute for clearer articulation.");if(pace==="slow"&&sc>85)tp.push("Clear but slow. Try linking words more smoothly for a natural rhythm.");
+$("tips").innerHTML=tp.map(function(x){return"<li>"+x+"</li>"}).join("");
+save(d[1],sc)}
+function save(k,sc){markDay();if(best[k]==null||sc>best[k]){best[k]=sc;try{localStorage.setItem("artic_best",JSON.stringify(best))}catch(e){}}$("prog").textContent=(idx+1)+" / "+list.length+" · best "+best[k]+"%";renderLevels()}
+document.querySelectorAll("#self button").forEach(function(b){b.onclick=function(){var s=+b.dataset.s;$("ring").textContent=s+"%";$("ring").style.background="";$("ring").style.setProperty("--p",s);$("ring").style.setProperty("--c","var(--acc)");$("verdict").textContent="Self-rated";save(list[idx][1],s)}});
+
+function meter(){if(!audioCtx)return;var an=audioCtx.an,a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);var mx=0;for(var i=0;i<a.length;i++){mx=Math.max(mx,Math.abs(a[i]-128))}$("level").style.width=Math.min(100,mx*1.6)+"%";raf=requestAnimationFrame(meter)}
+
+async function start(){
+speechSynthesis&&speechSynthesis.cancel();
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$("heard").textContent="Microphone blocked. Allow microphone access in your browser, then try again.";return}
+transcript="";chunks=[];recording=true;t0=Date.now();
+$("rec").classList.add("live");$("reclabel").textContent="Stop";$("result").classList.add("hidden");$("heard").textContent=SR?"Listening…":"Recording…";
+try{mediaRec=new MediaRecorder(stream);mediaRec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};mediaRec.onstop=onStop;mediaRec.start()}catch(e){mediaRec=null}
+try{var AC=window.AudioContext||window.webkitAudioContext;var ctx=new AC();var an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(stream).connect(an);audioCtx={ctx:ctx,an:an};meter()}catch(e){}
+tick=setInterval(function(){$("timer").textContent=((Date.now()-t0)/1000).toFixed(1)+"s"},100);
+if(SR){recog=new SR();recog.lang=$("lang").value;recog.interimResults=true;recog.continuous=true;
+var fin="";recog.onresult=function(e){var interim="";for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript+" ";else interim+=r[0].transcript}transcript=fin+interim;$("heard").textContent="“"+transcript+"”"};
+recog.onerror=function(e){if(e.error==="not-allowed"||e.error==="service-not-allowed")$("heard").textContent="Speech recognition isn’t permitted here. Recording still works."};
+recog.onend=function(){if(recording){try{recog.start()}catch(e){}}};
+try{recog.start()}catch(e){}}}
+function stop(){recording=false;clearInterval(tick);cancelAnimationFrame(raf);$("level").style.width="0";$("rec").classList.remove("live");$("reclabel").textContent="Record";
+try{recog&&recog.stop()}catch(e){}
+if(mediaRec&&mediaRec.state!=="inactive")mediaRec.stop();else onStop();}
+function onStop(){var dur=(Date.now()-t0)/1000;stream&&stream.getTracks().forEach(function(t){t.stop()});try{audioCtx&&audioCtx.ctx.close()}catch(e){}audioCtx=null;
+var url=chunks.length?URL.createObjectURL(new Blob(chunks,{type:chunks[0].type})):"";
+setTimeout(function(){finish(url,Math.max(dur,.5))},350)}
+$("rec").onclick=function(){recording?stop():start()};
+function today(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yest(){return today(new Date(Date.now()-864e5))}
+function getStreak(){try{return JSON.parse(localStorage.getItem("artic_streak")||"{}")}catch(e){return{}}}
+function markDay(){var s=getStreak();if(s.last===today())return;s.n=s.last===yest()?(s.n||0)+1:1;s.last=today();try{localStorage.setItem("artic_streak",JSON.stringify(s))}catch(e){}renderStreak()}
+function renderStreak(){var s=getStreak(),n=(s.last===today()||s.last===yest())?(s.n||0):0;$("streak").textContent=n?"🔥 "+n+"-day streak":"🔥 Start your streak"}
+function chime(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C();c.resume&&c.resume();[523,659,784].forEach(function(f,i){var t=c.currentTime+i*.12,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.35)});setTimeout(function(){c.close()},900)}catch(e){}}
+function celebrate(){chime();if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;var cols=["#6d4aff","#ff5fa2","#ffb703","#14b87a","#38bdf8"],P=[];
+for(var i=0;i<90;i++)P.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.4});
+var f=0;(function a(){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<110)requestAnimationFrame(a);else x.clearRect(0,0,cv.width,cv.height)})()}
+renderTabs();show();renderStreak();
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
